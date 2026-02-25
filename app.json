@@ -3,13 +3,20 @@
     "name": "Journal",
     "slug": "Journal",
     "version": "1.0.0",
+    "jsEngine": "hermes",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "journal",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.journal.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Take picture as a photo profile",
+        "NSPhotoLibraryUsageDescription": "Give $(PRODUCT_NAME) permission to access your photos for easy uploading.",
+        "NSPhotoLibraryAddUsageDescription": "Give $(PRODUCT_NAME) permission to save photos to your gallery."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -18,8 +25,12 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "permissions": [
+        "android.permission.CAMERA"
+      ],
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.journal.app"
     },
     "web": {
       "output": "static",
@@ -30,13 +41,53 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/img_splash.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
           "dark": {
-            "backgroundColor": "#000000"
+            "backgroundColor": "#2B1D0F"
           }
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Baloo2-Regular.ttf"
+          ],
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Baloo2",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/Baloo2-SemiBold.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/fonts/Baloo2-Bold.ttf",
+                    "weight": 700
+                  }
+                ]
+              }
+            ]
+          },
+          "ios": {
+            "fonts": [
+              "./assets/fonts/Baloo2-Regular.ttf",
+              "./assets/fonts/Baloo2-Medium.ttf",
+              "./assets/fonts/Baloo2-SemiBold.ttf",
+              "./assets/fonts/Baloo2-Bold.ttf"
+            ]
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera"
         }
       ]
     ],
